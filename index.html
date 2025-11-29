@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EME VET - Equipo Médico Veterinario</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de color e íconos -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'eme-blue': '#1e40af',       // Azul fuerte para elementos principales
+                        'eme-light-blue': '#60a5fa', // Azul claro para acentos
+                        'eme-bg': '#f3f4f6',         // Fondo gris claro
+                        'eme-text': '#1f2937',       // Texto oscuro
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Carga de Font Awesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Fuente Inter para un estilo limpio */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff; /* Fondo blanco principal */
+        }
+        /* Estilo para el botón de WhatsApp (para darle un toque más distintivo) */
+        .whatsapp-btn {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(30, 64, 175, 0.3), 0 2px 4px -2px rgba(30, 64, 175, 0.3);
+        }
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(30, 64, 175, 0.5), 0 4px 6px -4px rgba(30, 64, 175, 0.5);
+        }
+        /* Estilos específicos para la sección de equipo y testimonios para el efecto de sombra */
+        .team-member-card, .testimonial-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .team-member-card:hover, .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -5px rgba(30, 64, 175, 0.2);
+        }
+    </style>
+</head>
+<body class="text-eme-text antialiased">
+
+    <!-- 1. Header y Navegación -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <!-- INICIO DEL LOGO SVG (En Navegación) -->
+                <svg class="w-12 h-12 text-eme-blue"
+                    version="1.1"
+                    id="svg1"
+                    viewBox="0 0 150 150"
+                    xmlns="http://www.w3.org/2000/svg"
+                    xmlns:svg="http://www.w3.org/2000/svg">
+                    <g id="g1">
+                        <path
+                            style="fill:currentColor"
+                            d="M 70.5,107.15369 C 62.224554,103.23012 58.246523,99.629232 56.976353,94.912183 55.583571,89.739783 56.572449,84.928543 60.097058,79.72887 61.673659,77.402992 62.986106,74.825 63.013606,74 c 0.04268,-1.280544 0.228789,-1.265258 1.272036,0.104484 0.672119,0.882466 2.214379,1.919441 3.427245,2.30439 1.212865,0.384948 3.626354,2.494247 5.363308,4.68733 3.012194,3.803205 3.078583,4.075287 1.436997,5.889219 -0.946605,1.045987 -2.911821,2.039671 -4.367146,2.208186 -5.185669,0.600459 -3.242491,9.071205 3.963686,17.278591 1.703599,1.94029 2.938336,3.52744 2.74386,3.52701 C 76.659116,109.99878 73.8,108.71829 70.5,107.15369 Z m 10.462478,-0.87595 C 92.539951,97.919608 95.120937,95.571085 98.825268,90.023805 104.49022,81.540478 107,72.9694 107,62.106555 107,52.272739 104.74032,46.246615 99.669865,42.558543 96.039049,39.917611 86.10945,39.844959 81.138968,42.422956 c -2.482818,1.287742 -3.254965,1.394909 -2.9551,0.410141 0.678906,-2.229553 9.803828,-6.167531 15.358526,-6.62817 C 115.17055,34.411352 124.74811,56.863365 111.96139,79.383321 104.76818,92.052003 90.423833,105.04314 81,107.4239 l -2.5,0.63158 z M 47.5271,88.75 c -2.545398,-2.8875 -6.517794,-9.041716 -8.827548,-13.676035 -3.70115,-7.426035 -4.191049,-9.206231 -4.127903,-15 C 34.708974,47.474149 42.244315,39 53.310939,39 c 5.598824,0 9.762118,1.419459 16.900688,5.762222 3.141395,1.911074 7.191395,3.825315 9,4.253868 3.234663,0.76646 3.242071,0.780859 0.453547,0.881549 C 78.079531,49.954894 73.040753,48.017048 68.230455,45.5 57.04005,39.644483 51.59226,39.36408 44.463575,44.276699 c -5.618955,3.872214 -8.469395,8.665885 -8.448262,14.207699 0.01423,3.731612 1.359504,7.566506 2.275502,6.486642 0.219759,-0.259072 2.309545,-3.318221 4.643971,-6.798109 2.334425,-3.479888 4.461581,-6.109897 4.727013,-5.844465 0.265432,0.265432 -1.384321,3.217647 -3.666117,6.560479 -4.20208,6.156047 -4.715373,8.770852 -1.995682,10.166354 2.830311,1.452263 12.831074,3.223502 14.526698,2.572829 1.422988,-0.546051 1.586764,-0.216333 1.018058,2.049573 -0.372754,1.48517 -1.652814,4.069683 -2.844579,5.743361 -1.620292,2.27549 -2.166844,4.497924 -2.166844,8.810995 C 52.533333,91.404426 52.44823,94 52.344214,94 52.240198,94 50.072497,91.6375 47.5271,88.75 Z M 46.011353,69.118359 c -4.743949,-0.84086 -4.857415,-2.891825 -0.533899,-9.650567 2.328782,-3.640473 3.391581,-6.305067 3.003072,-7.52915 -0.899104,-2.832825 4.770254,-5.930202 10.863094,-5.934904 3.982125,-0.0031 4.935378,0.347149 5.35952,1.969071 0.34534,1.32058 2.04755,2.405406 5.148713,3.281296 5.609318,1.584291 6.192579,3.416317 2.385248,7.492077 -2.576211,2.757844 -3.292522,3.001897 -7.438994,2.534529 -4.032744,-0.454548 -4.669684,-0.260695 -5.260583,1.601062 -1.246456,3.927233 -2.330521,2.158259 -3.046514,-4.971292 -0.456666,-4.547281 -1.057474,-6.744017 -1.675469,-6.126022 -0.617996,0.617996 -0.578378,3.046796 0.110481,6.773178 C 55.51671,61.752962 56,65.634672 56,67.183659 c 0,2.537747 -0.321492,2.803319 -3.25,2.6847 -1.7875,-0.0724 -4.819891,-0.409903 -6.738647,-0.75 z"
+                            id="path1" />
+                    </g>
+                </svg>
+                <!-- FIN DEL LOGO SVG -->
+                <span class="text-2xl font-extrabold text-eme-blue tracking-tight">EME VET</span>
+            </div>
+            <div class="space-x-4 hidden md:flex">
+                <a href="#inicio" class="text-eme-text hover:text-eme-light-blue transition duration-300 font-medium">Inicio</a>
+                <a href="#equipo" class="text-eme-text hover:text-eme-light-blue transition duration-300 font-medium">Nuestro Equipo</a>
+                <a href="#servicios" class="text-eme-text hover:text-eme-light-blue transition duration-300 font-medium">Servicios</a>
+                <a href="#testimonios" class="text-eme-text hover:text-eme-light-blue transition duration-300 font-medium">Testimonios</a>
+                <a href="#contacto" class="text-eme-text hover:text-eme-light-blue transition duration-300 font-medium">Contacto</a>
+            </div>
+            <button id="menu-button" class="md:hidden text-eme-blue focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+        <!-- Menú móvil (oculto por defecto) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg border-t border-eme-bg">
+            <a href="#inicio" class="block px-4 py-2 text-eme-text hover:bg-eme-bg transition duration-300">Inicio</a>
+            <a href="#equipo" class="block px-4 py-2 text-eme-text hover:bg-eme-bg transition duration-300">Nuestro Equipo</a>
+            <a href="#servicios" class="block px-4 py-2 text-eme-text hover:bg-eme-bg transition duration-300">Servicios</a>
+            <a href="#testimonios" class="block px-4 py-2 text-eme-text hover:bg-eme-bg transition duration-300">Testimonios</a>
+            <a href="#contacto" class="block px-4 py-2 text-eme-text hover:bg-eme-bg transition duration-300">Contacto y Ubicación</a>
+        </div>
+    </header>
+
+    <!-- 2. Sección de Inicio (Hero) -->
+    <section id="inicio" class="bg-eme-bg py-20 md:py-32">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+            <!-- LOGO SVG GRANDE CENTRADO (Aumentado a w-32 h-32) -->
+            <svg class="w-32 h-32 text-eme-blue mb-6"
+                version="1.1"
+                id="svg2"
+                viewBox="0 0 150 150"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:svg="http://www.w3.org/2000/svg">
+                <g id="g2">
+                    <path
+                        style="fill:currentColor"
+                        d="M 70.5,107.15369 C 62.224554,103.23012 58.246523,99.629232 56.976353,94.912183 55.583571,89.739783 56.572449,84.928543 60.097058,79.72887 61.673659,77.402992 62.986106,74.825 63.013606,74 c 0.04268,-1.280544 0.228789,-1.265258 1.272036,0.104484 0.672119,0.882466 2.214379,1.919441 3.427245,2.30439 1.212865,0.384948 3.626354,2.494247 5.363308,4.68733 3.012194,3.803205 3.078583,4.075287 1.436997,5.889219 -0.946605,1.045987 -2.911821,2.039671 -4.367146,2.208186 -5.185669,0.600459 -3.242491,9.071205 3.963686,17.278591 1.703599,1.94029 2.938336,3.52744 2.74386,3.52701 C 76.659116,109.99878 73.8,108.71829 70.5,107.15369 Z m 10.462478,-0.87595 C 92.539951,97.919608 95.120937,95.571085 98.825268,90.023805 104.49022,81.540478 107,72.9694 107,62.106555 107,52.272739 104.74032,46.246615 99.669865,42.558543 96.039049,39.917611 86.10945,39.844959 81.138968,42.422956 c -2.482818,1.287742 -3.254965,1.394909 -2.9551,0.410141 0.678906,-2.229553 9.803828,-6.167531 15.358526,-6.62817 C 115.17055,34.411352 124.74811,56.863365 111.96139,79.383321 104.76818,92.052003 90.423833,105.04314 81,107.4239 l -2.5,0.63158 z M 47.5271,88.75 c -2.545398,-2.8875 -6.517794,-9.041716 -8.827548,-13.676035 -3.70115,-7.426035 -4.191049,-9.206231 -4.127903,-15 C 34.708974,47.474149 42.244315,39 53.310939,39 c 5.598824,0 9.762118,1.419459 16.900688,5.762222 3.141395,1.911074 7.191395,3.825315 9,4.253868 3.234663,0.76646 3.242071,0.780859 0.453547,0.881549 C 78.079531,49.954894 73.040753,48.017048 68.230455,45.5 57.04005,39.644483 51.59226,39.36408 44.463575,44.276699 c -5.618955,3.872214 -8.469395,8.665885 -8.448262,14.207699 0.01423,3.731612 1.359504,7.566506 2.275502,6.486642 0.219759,-0.259072 2.309545,-3.318221 4.643971,-6.798109 2.334425,-3.479888 4.461581,-6.109897 4.727013,-5.844465 0.265432,0.265432 -1.384321,3.217647 -3.666117,6.560479 -4.20208,6.156047 -4.715373,8.770852 -1.995682,10.166354 2.830311,1.452263 12.831074,3.223502 14.526698,2.572829 1.422988,-0.546051 1.586764,-0.216333 1.018058,2.049573 -0.372754,1.48517 -1.652814,4.069683 -2.844579,5.743361 -1.620292,2.27549 -2.166844,4.497924 -2.166844,8.810995 C 52.533333,91.404426 52.44823,94 52.344214,94 52.240198,94 50.072497,91.6375 47.5271,88.75 Z M 46.011353,69.118359 c -4.743949,-0.84086 -4.857415,-2.891825 -0.533899,-9.650567 2.328782,-3.640473 3.391581,-6.305067 3.003072,-7.52915 -0.899104,-2.832825 4.770254,-5.930202 10.863094,-5.934904 3.982125,-0.0031 4.935378,0.347149 5.35952,1.969071 0.34534,1.32058 2.04755,2.405406 5.148713,3.281296 5.609318,1.584291 6.192579,3.416317 2.385248,7.492077 -2.576211,2.757844 -3.292522,3.001897 -7.438994,2.534529 -4.032744,-0.454548 -4.669684,-0.260695 -5.260583,1.601062 -1.246456,3.927233 -2.330521,2.158259 -3.046514,-4.971292 -0.456666,-4.547281 -1.057474,-6.744017 -1.675469,-6.126022 -0.617996,0.617996 -0.578378,3.046796 0.110481,6.773178 C 55.51671,61.752962 56,65.634672 56,67.183659 c 0,2.537747 -0.321492,2.803319 -3.25,2.6847 -1.7875,-0.0724 -4.819891,-0.409903 -6.738647,-0.75 z"
+                        id="path2" />
+                </g>
+            </svg>
+            <!-- Contenido de bienvenida -->
+            <div class="max-w-3xl">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-eme-blue leading-tight mb-4">
+                    Cuidado Experto,<br>Amor Genuino.
+                </h1>
+                <p class="text-xl text-eme-text mb-8">
+                    EME VET: Equipo Médico Veterinario dedicado a la salud y bienestar de tus mascotas con profesionalismo y calidez.
+                </p>
+                <a href="#servicios" class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-eme-blue hover:bg-eme-light-blue transition duration-300 shadow-lg">
+                    Ver Nuestros Servicios
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Sección Nuestro Equipo -->
+    <section id="equipo" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-extrabold text-center text-eme-blue mb-12 border-b-2 pb-2 border-eme-light-blue inline-block mx-auto">Nuestro Equipo</h2>
+
+            <!-- Médicos Veterinarios -->
+            <h3 class="text-2xl font-bold text-eme-text mb-8">Médicos Veterinarios</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Médico 1 -->
+                <div class="team-member-card bg-eme-bg rounded-xl p-6 shadow-md hover:shadow-lg text-center">
+                    <img src="https://placehold.co/150x150/60a5fa/ffffff?text=Dra.+Ana" alt="Foto de la Dra. Ana Torres" class="w-28 h-28 rounded-full mx-auto object-cover mb-4 border-4 border-eme-light-blue">
+                    <h4 class="text-xl font-bold text-eme-blue">Dra. Ana Torres</h4>
+                    <p class="text-sm text-gray-500 mb-3">35 años</p>
+                    <p class="text-sm text-eme-text">Especialista en medicina interna y cuidados críticos. Con 10 años de experiencia, su pasión es la recuperación de casos complejos.</p>
+                </div>
+                <!-- Médico 2 -->
+                <div class="team-member-card bg-eme-bg rounded-xl p-6 shadow-md hover:shadow-lg text-center">
+                    <img src="https://placehold.co/150x150/1e40af/ffffff?text=Dr.+Luis" alt="Foto del Dr. Luis Rojas" class="w-28 h-28 rounded-full mx-auto object-cover mb-4 border-4 border-eme-light-blue">
+                    <h4 class="text-xl font-bold text-eme-blue">Dr. Luis Rojas</h4>
+                    <p class="text-sm text-gray-500 mb-3">42 años</p>
+                    <p class="text-sm text-eme-text">Cirujano con enfoque en ortopedia y tejidos blandos. Compromiso total con procedimientos seguros y avanzados.</p>
+                </div>
+                <!-- Médico 3 -->
+                <div class="team-member-card bg-eme-bg rounded-xl p-6 shadow-md hover:shadow-lg text-center">
+                    <img src="https://placehold.co/150x150/93c5fd/1e40af?text=Dra.+Marta" alt="Foto de la Dra. Marta Gómez" class="w-28 h-28 rounded-full mx-auto object-cover mb-4 border-4 border-eme-light-blue">
+                    <h4 class="text-xl font-bold text-eme-blue">Dra. Marta Gómez</h4>
+                    <p class="text-sm text-gray-500 mb-3">29 años</p>
+                    <p class="text-sm text-eme-text">Dedicada a la medicina preventiva y el bienestar felino. Ama a los gatos y se especializa en su manejo sin estrés.</p>
+                </div>
+            </div>
+
+            <!-- Peluqueros (Groomers) -->
+            <h3 class="text-2xl font-bold text-eme-text mb-8">Nuestros Peluqueros (Groomers)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Peluquero 1 -->
+                <div class="team-member-card bg-eme-bg rounded-xl p-6 shadow-md hover:shadow-lg text-center">
+                    <img src="https://placehold.co/150x150/1e40af/ffffff?text=Javier" alt="Foto de Javier Peralta" class="w-28 h-28 rounded-full mx-auto object-cover mb-4 border-4 border-eme-light-blue">
+                    <h4 class="text-xl font-bold text-eme-blue">Javier Peralta</h4>
+                    <p class="text-sm text-gray-500 mb-3">27 años</p>
+                    <p class="text-sm text-eme-text">Experto en cortes de raza y tratamientos de pelaje. Su paciencia y dedicación hacen que la experiencia sea relajante.</p>
+                </div>
+                <!-- Peluquero 2 -->
+                <div class="team-member-card bg-eme-bg rounded-xl p-6 shadow-md hover:shadow-lg text-center">
+                    <img src="https://placehold.co/150x150/60a5fa/ffffff?text=Sofía" alt="Foto de Sofía Díaz" class="w-28 h-28 rounded-full mx-auto object-cover mb-4 border-4 border-eme-light-blue">
+                    <h4 class="text-xl font-bold text-eme-blue">Sofía Díaz</h4>
+                    <p class="text-sm text-gray-500 mb-3">31 años</p>
+                    <p class="text-sm text-eme-text">Especialista en spa para mascotas y manejo de animales nerviosos. El bienestar emocional es su prioridad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Sección Nuestros Servicios -->
+    <section id="servicios" class="py-20 bg-eme-bg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-extrabold text-center text-eme-blue mb-12 border-b-2 pb-2 border-eme-blue inline-block mx-auto">Nuestros Servicios</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Servicio 1: Consultas y Vacunación -->
+                <div class="bg-white rounded-xl p-6 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <i class="fas fa-syringe text-3xl text-eme-light-blue mb-3"></i>
+                        <h4 class="text-xl font-bold text-eme-blue mb-2">Consultas y Vacunación</h4>
+                        <p class="text-sm text-eme-text mb-4">Servicio esencial para mantener a tu mascota protegida y saludable. Incluye chequeos generales, planes de vacunación anual y desparasitación.</p>
+                    </div>
+                    <a href="https://wa.me/5491100000000?text=Hola,%20me%20gustaría%20reservar%20un%20turno%20para%20Consulta%20y%20Vacunación." target="_blank" class="whatsapp-btn bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full text-center inline-flex items-center justify-center">
+                        <i class="fab fa-whatsapp mr-2"></i>
+                        Reservar Turno
+                    </a>
+                </div>
+
+                <!-- Servicio 2: Cirugías y Hospitalización -->
+                <div class="bg-white rounded-xl p-6 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <i class="fas fa-hospital text-3xl text-eme-light-blue mb-3"></i>
+                        <h4 class="text-xl font-bold text-eme-blue mb-2">Cirugías y Hospitalización</h4>
+                        <p class="text-sm text-eme-text mb-4">Contamos con quirófano equipado y servicio de hospitalización 24hs para casos complejos que requieran monitoreo constante y cuidado post-operatorio.</p>
+                    </div>
+                    <a href="https://wa.me/5491100000000?text=Hola,%20me%20gustaría%20consultar%20por%20Cirugías%20y%20Hospitalización." target="_blank" class="whatsapp-btn bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full text-center inline-flex items-center justify-center">
+                        <i class="fab fa-whatsapp mr-2"></i>
+                        Consultar
+                    </a>
+                </div>
+
+                <!-- Servicio 3: Peluquería Canina y Felina (Grooming) -->
+                <div class="bg-white rounded-xl p-6 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <i class="fas fa-cut text-3xl text-eme-light-blue mb-3"></i>
+                        <h4 class="text-xl font-bold text-eme-blue mb-2">Peluquería (Grooming)</h4>
+                        <p class="text-sm text-eme-text mb-4">Servicio de estética y bienestar, incluyendo baño, corte de pelo, limpieza de oídos y corte de uñas, todo con el máximo cuidado y amor.</p>
+                    </div>
+                    <a href="https://wa.me/5491100000000?text=Hola,%20me%20gustaría%20reservar%20un%20turno%20para%20Peluquería." target="_blank" class="whatsapp-btn bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full text-center inline-flex items-center justify-center">
+                        <i class="fab fa-whatsapp mr-2"></i>
+                        Reservar Turno
+                    </a>
+                </div>
+
+                <!-- Servicio 4: Laboratorio y Diagnóstico por Imagen -->
+                <div class="bg-white rounded-xl p-6 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <i class="fas fa-x-ray text-3xl text-eme-light-blue mb-3"></i>
+                        <h4 class="text-xl font-bold text-eme-blue mb-2">Laboratorio y Diagnóstico</h4>
+                        <p class="text-sm text-eme-text mb-4">Análisis clínicos completos, ecografías y radiografías con resultados rápidos para un diagnóstico preciso y temprano.</p>
+                    </div>
+                    <a href="https://wa.me/5491100000000?text=Hola,%20me%20gustaría%20consultar%20por%20estudios%20de%20Diagnóstico." target="_blank" class="whatsapp-btn bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full text-center inline-flex items-center justify-center">
+                        <i class="fab fa-whatsapp mr-2"></i>
+                        Consultar
+                    </a>
+                </div>
+
+                <!-- Servicio 5: Odontología Veterinaria -->
+                <div class="bg-white rounded-xl p-6 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <i class="fas fa-tooth text-3xl text-eme-light-blue mb-3"></i>
+                        <h4 class="text-xl font-bold text-eme-blue mb-2">Odontología</h4>
+                        <p class="text-sm text-eme-text mb-4">Limpieza de sarro, extracciones y tratamientos de salud oral para prevenir problemas sistémicos en tu mascota.</p>
+                    </div>
+                    <a href="https://wa.me/5491100000000?text=Hola,%20me%20gustaría%20reservar%20un%20turno%20para%20Odontología." target="_blank" class="whatsapp-btn bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full text-center inline-flex items-center justify-center">
+                        <i class="fab fa-whatsapp mr-2"></i>
+                        Reservar Turno
+                    </a>
+                </div>
+
+                <!-- Servicio 6: Atención a Domicilio -->
+                <div class="bg-white rounded-xl p-6 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <i class="fas fa-home text-3xl text-eme-light-blue mb-3"></i>
+                        <h4 class="text-xl font-bold text-eme-blue mb-2">Atención a Domicilio</h4>
+                        <p class="text-sm text-eme-text mb-4">Comodidad y menos estrés para tu mascota. Programamos visitas a tu hogar para consultas y procedimientos sencillos.</p>
+                    </div>
+                    <a href="https://wa.me/5491100000000?text=Hola,%20me%20gustaría%20reservar%20un%20turno%20a%20Domicilio." target="_blank" class="whatsapp-btn bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full text-center inline-flex items-center justify-center">
+                        <i class="fab fa-whatsapp mr-2"></i>
+                        Reservar Turno
+                    </a>
+                </div>
+
+            </div>
+            <!-- Nota: Usé un número de WhatsApp ficticio para el ejemplo (+54 9 11 0000 0000). -->
+        </div>
+    </section>
+
+    <!-- 5. Sección Testimonios de Clientes (Nueva) -->
+    <section id="testimonios" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-extrabold text-center text-eme-blue mb-12 border-b-2 pb-2 border-eme-light-blue inline-block mx-auto">Lo que Dicen Nuestros Clientes</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonio 1 -->
+                <div class="testimonial-card bg-eme-bg p-6 rounded-xl shadow-lg flex flex-col items-center text-center">
+                    <img src="https://placehold.co/120x120/1e40af/ffffff?text=Max" alt="Foto de Max el perro" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-4 border-eme-light-blue">
+                    <blockquote class="italic text-eme-text mb-4 text-sm">
+                        "La Dra. Ana es maravillosa. Max siempre está nervioso y ella sabe cómo calmarlo con mucho amor. ¡El mejor cuidado que hemos recibido!"
+                    </blockquote>
+                    <p class="font-bold text-eme-blue">- Laura S. (Dueña de Max)</p>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="testimonial-card bg-eme-bg p-6 rounded-xl shadow-lg flex flex-col items-center text-center">
+                    <img src="https://placehold.co/120x120/60a5fa/1e40af?text=Luna" alt="Foto de Luna la gata" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-4 border-eme-light-blue">
+                    <blockquote class="italic text-eme-text mb-4 text-sm">
+                        "El servicio de peluquería con Sofía es excelente. Luna vuelve a casa radiante y sin estrés. ¡Súper recomendados, es como un spa!"
+                    </blockquote>
+                    <p class="font-bold text-eme-blue">- Javier P. (Dueño de Luna)</p>
+                </div>
+
+                <!-- Testimonio 3 -->
+                <div class="testimonial-card bg-eme-bg p-6 rounded-xl shadow-lg flex flex-col items-center text-center">
+                    <img src="https://placehold.co/120x120/93c5fd/1e40af?text=Toby" alt="Foto de Toby el perro" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-4 border-eme-light-blue">
+                    <blockquote class="italic text-eme-text mb-4 text-sm">
+                        "Necesitamos una cirugía de emergencia para Toby. El Dr. Luis fue un profesional increíble y salvó a nuestra pequeña mascota. Gracias EME VET por su dedicación."
+                    </blockquote>
+                    <p class="font-bold text-eme-blue">- Familia R. (Dueños de Toby)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Sección Contacto y Ubicación -->
+    <section id="contacto" class="py-20 bg-eme-bg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-extrabold text-center text-eme-blue mb-12 border-b-2 pb-2 border-eme-light-blue inline-block mx-auto">Contacto y Ubicación</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Información de Contacto -->
+                <div class="bg-white rounded-xl p-8 shadow-md">
+                    <h3 class="text-2xl font-bold text-eme-blue mb-4">Contáctanos</h3>
+                    <p class="text-lg mb-6">Estamos listos para atenderte y responder todas tus preguntas. Tu tranquilidad es nuestra prioridad.</p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-eme-light-blue mr-3 w-6 text-center"></i>
+                            <span class="font-medium text-eme-text">Teléfono: (379) 455-5555</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-mobile-alt text-eme-light-blue mr-3 w-6 text-center"></i>
+                            <span class="font-medium text-eme-text">WhatsApp: +54 9 379 455-5555</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-eme-light-blue mr-3 w-6 text-center"></i>
+                            <span class="font-medium text-eme-text">Email: contacto@emevet.com.ar</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock text-eme-light-blue mr-3 w-6 text-center"></i>
+                            <span class="font-medium text-eme-text">Horario: Lunes a Sábados de 8:00 a 20:00 hs</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Ubicación y Mapa -->
+                <div class="bg-white rounded-xl p-8 shadow-md">
+                    <h3 class="text-2xl font-bold text-eme-blue mb-4">Nuestra Ubicación</h3>
+                    <p class="text-lg mb-4">Encuéntranos fácilmente en nuestro consultorio:</p>
+                    <div class="w-full rounded-lg overflow-hidden border-4 border-eme-light-blue shadow-lg aspect-w-4 aspect-h-3" style="min-height: 300px;">
+                        <!-- Iframe de Google Maps provisto por el usuario -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d19701.95943026554!2d-58.83605818219134!3d-27.474103783363724!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94456b4026fbee05%3A0x17bfb503d9905fdd!2sE.ME.VET%20EQUIPO%20MEDICO%20VETERINARIO!5e0!3m2!1ses!2sar!4v1764420752134!5m2!1ses!2sar" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="bg-eme-blue text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2024 EME VET - Equipo Médico Veterinario. Todos los derechos reservados.</p>
+            <div class="mt-4 space-x-4">
+                <a href="#" class="text-eme-light-blue hover:text-white transition duration-300"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-eme-light-blue hover:text-white transition duration-300"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-eme-light-blue hover:text-white transition duration-300"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script para funcionalidad del menú móvil -->
+    <script>
+        document.getElementById('menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Ocultar menú móvil al hacer click en un enlace
+        document.querySelectorAll('#mobile-menu a').forEach(item => {
+            item.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>
